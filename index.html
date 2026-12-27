@@ -132,7 +132,7 @@ var selected = 6;
 var count = 2;
 var modifier = 0;
 var rolling = false;
-var history = [];
+var pastRuns = [];
 
 var rollBtn = document.getElementById('roll-btn');
 var resultArea = document.getElementById('result-area');
@@ -217,8 +217,8 @@ function doRoll() {
     resultArea.innerHTML = html;
 
     var mod = modifier !== 0 ? (modifier > 0 ? '+' + modifier : modifier) : '';
-    history.unshift({ label: count+'d'+selected+mod, rolls: rolls, total: total, time: new Date().toLocaleTimeString() });
-    if (history.length > 15) history.pop();
+    pastRuns.unshift({ label: count+'d'+selected+mod, rolls: rolls, total: total, time: new Date().toLocaleTimeString() });
+    if (pastRuns.length > 15) pastRuns.pop();
     renderHistory();
 
     rolling = false;
@@ -228,10 +228,10 @@ function doRoll() {
 }
 
 function renderHistory() {
-  if (!history.length) { histCard.style.display = 'none'; return; }
+  if (!pastRuns.length) { histCard.style.display = 'none'; return; }
   histCard.style.display = 'block';
   histList.innerHTML = '';
-  history.forEach(function(h) {
+  pastRuns.forEach(function(h) {
     var row = document.createElement('div'); row.className = 'hist-row';
     row.innerHTML =
       '<span style="color:#64748b">'+h.time+'</span>'+
